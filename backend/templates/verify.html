@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KYC Verification</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+width:400px;
+border-radius:10px;
+box-shadow:0px 5px 20px rgba(0,0,0,0.15);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:black;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#78be21;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>KYC Verification</h2>
+
+<form method="POST">
+
+<input type="text" name="pan" placeholder="Enter PAN Number" required>
+
+<input type="text" name="aadhaar" placeholder="Enter Aadhaar Number" required>
+
+<button type="submit">Verify</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

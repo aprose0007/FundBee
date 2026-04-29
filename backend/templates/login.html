@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fund Bee - Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html { overflow-y: scroll; }
+body { margin:0; font-family:'Inter',sans-serif; background:#f5f7fb; }
+
+nav {
+    background:black; padding:10px 40px; height:69px;
+    display:flex; align-items:center; justify-content:space-between;
+}
+.logo-container { display:flex; align-items:center; }
+.f-icon { width:120px; height:88px; margin-right:-40px; margin-left:-35px; }
+.logo-text { width:230px; margin-left:-40px; margin-top:15px; }
+.menu a {
+    color:white; margin-left:25px; text-decoration:none;
+    font-size:19px; font-family:'Nunito',sans-serif; font-weight:600;
+}
+.menu a:hover { color:#78be21; }
+.dropdown { position:relative; display:inline-block; }
+.dropdown-content {
+    display:none; position:absolute; background:white;
+    min-width:200px; border-radius:8px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2); top:35px;
+}
+.dropdown-content a { color:black; padding:15px; display:block; font-size:16px; }
+.dropdown-content a:hover { background:#f2f2f2; }
+.dropdown:hover .dropdown-content { display:block; }
+.arrow {
+    display:inline-block; margin-left:8px;
+    border:solid white; border-width:0 2px 2px 0;
+    padding:4px; transform:rotate(45deg); transition:transform 0.3s ease;
+}
+.dropdown:hover .arrow { transform:rotate(-135deg); }
+
+.hero { background:white; padding:60px; display:flex; justify-content:center; }
+.hero-container {
+    display:flex; align-items:center; justify-content:space-between;
+    width:1100px; margin:0 auto;
+}
+.hero-text { width:500px; }
+.hero-text h1 { font-size:42px; font-weight:700; margin-bottom:20px; line-height:1.2; }
+.hero-text p { font-size:18px; color:#222; margin:10px 0; }
+
+.login-box {
+    background:white; padding:40px 50px; width:400px;
+    border-radius:16px; box-shadow:0px 8px 30px rgba(0,0,0,0.12);
+}
+.login-box h2 { text-align:left; font-size:24px; margin-bottom:6px; }
+.login-box .sub { color:#666; font-size:14px; margin-bottom:24px; }
+
+.field { margin-bottom:16px; }
+.field label { display:block; font-size:13px; font-weight:600; color:#333; margin-bottom:6px; }
+input[type=email], input[type=password] {
+    width:100%; padding:13px 14px;
+    border-radius:8px; border:1.5px solid #ddd;
+    font-size:15px; font-family:'Inter',sans-serif; transition:border-color 0.2s;
+}
+input[type=email]:focus, input[type=password]:focus { border-color:#78be21; outline:none; }
+
+.btn-primary {
+    width:100%; padding:14px; margin-top:4px;
+    background:#78be21; color:white; border:none;
+    border-radius:8px; font-size:16px; font-weight:600;
+    cursor:pointer; transition:background 0.2s;
+}
+.btn-primary:hover { background:#65a81b; }
+.btn-primary:disabled { background:#aaa; cursor:not-allowed; }
+
+.divider {
+    text-align:center; margin:18px 0; color:#999; font-size:13px;
+    display:flex; align-items:center; gap:10px;
+}
+.divider::before, .divider::after { content:''; flex:1; height:1px; background:#e0e0e0; }
+
+.btn-google {
+    width:100%; padding:13px; background:white; color:#333;
+    border:1.5px solid #ddd; border-radius:8px; font-size:15px;
+    font-weight:500; cursor:pointer; display:flex; align-items:center;
+    justify-content:center; gap:10px; transition:border-color 0.2s, box-shadow 0.2s;
+}
+.btn-google:hover { border-color:#78be21; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+.btn-google:disabled { opacity:0.6; cursor:not-allowed; }
+.btn-google img { width:20px; }
+
+.error-msg {
+    background:#fff0f0; border:1px solid #ffcdd2; color:#c62828;
+    padding:10px 14px; border-radius:8px; font-size:14px; margin-bottom:16px;
+}
+.status-msg {
+    background:#f0fff4; border:1px solid #c8e6c9; color:#2e7d32;
+    padding:10px 14px; border-radius:8px; font-size:14px; margin-bottom:16px;
+}
+
+footer { margin-top:40px; background:black; color:white; text-align:center; padding:18px; }
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo-container">
+    <img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+    <img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+</div>
+<div class="menu">
+    <a href="/">Home</a>
+    <div class="dropdown">
+        <a href="#">Loans <span class="arrow"></span></a>
+        <div class="dropdown-content">
+            <a href="/personal-loan">Personal Loan</a>
+            <a href="/education-loan">Education Loan</a>
+            <a href="/business-loan">Business Loan</a>
+            <a href="/two-wheeler-loan">Two Wheeler Loan</a>
+        </div>
+    </div>
+    <a href="/about">About</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-container">
+
+    <div class="hero-text">
+        <h1>Sign in to enjoy this hassle-free loan platform for any situation</h1>
+        <p>✓ For Salaried and Self-Employed</p>
+        <p>✓ From ₹6,000 upto ₹10 Lakhs</p>
+        <p>✓ 100% Online Process</p>
+        <p>✓ 10-Minute Disbursal</p>
+        <p>✓ Direct Bank Transfer</p>
+    </div>
+
+    <div class="login-box">
+        <h2>Sign In / Sign Up</h2>
+        <p class="sub">New user? We'll create your account automatically.</p>
+
+        <div id="statusMsg" class="status-msg" style="display:none;"></div>
+        <div id="errorMsg" class="error-msg" style="display:none;"></div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="emailInput" placeholder="Enter your email">
+        </div>
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="passwordInput" placeholder="Enter your password (min 6 chars)">
+        </div>
+        <button class="btn-primary" id="emailBtn" onclick="signInWithEmail()">Continue →</button>
+
+        <div class="divider">OR</div>
+
+        <button class="btn-google" id="googleBtn" onclick="signInWithGoogle()">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+            Continue with Google
+        </button>
+    </div>
+
+</div>
+</div>
+
+<footer>© 2026 Fund Bee | Loan Management System</footer>
+
+<!-- Firebase SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+        getAuth,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signInWithPopup,
+        GoogleAuthProvider
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // ============================================================
+    // PASTE YOUR FIREBASE CONFIG HERE
+    // Firebase Console → Project Settings → General → Your apps → Web
+    // ============================================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyAzA106slK3rJbhiTkr6iFFTzuVAkxRvZs",
+        authDomain: "fundbee-5813c.firebaseapp.com",
+        projectId: "fundbee-5813c",
+        storageBucket: "fundbee-5813c.firebasestorage.app",
+        messagingSenderId: "429877964779",
+        appId: "1:429877964779:web:a12a5b77c5fea95c61b3ae",
+        measurementId: "G-BSL4WBQCFB"
+    };
+    // ============================================================
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const firebaseAuth = getAuth(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+
+    function showStatus(msg) {
+        document.getElementById('statusMsg').style.display = 'block';
+        document.getElementById('statusMsg').textContent = msg;
+        document.getElementById('errorMsg').style.display = 'none';
+    }
+    function showError(msg) {
+        document.getElementById('errorMsg').style.display = 'block';
+        document.getElementById('errorMsg').textContent = msg;
+        document.getElementById('statusMsg').style.display = 'none';
+    }
+    function setLoading(loading) {
+        document.getElementById('emailBtn').disabled = loading;
+        document.getElementById('googleBtn').disabled = loading;
+        document.getElementById('emailBtn').textContent = loading ? 'Please wait...' : 'Continue →';
+    }
+
+    async function sendTokenToBackend(user) {
+        const idToken = await user.getIdToken();
+        const res = await fetch('/auth/callback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id_token: idToken })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showStatus('Success! Redirecting...');
+            window.location.href = '/verify';
+        } else {
+            showError('Login failed: ' + (data.error || 'Unknown error'));
+            setLoading(false);
+        }
+    }
+
+    // Make functions global so onclick attributes can call them
+    window.signInWithEmail = async function() {
+        const email = document.getElementById('emailInput').value.trim();
+        const password = document.getElementById('passwordInput').value;
+
+        if (!email || !password) {
+            showError('Please enter both email and password.');
+            return;
+        }
+        if (password.length < 6) {
+            showError('Password must be at least 6 characters.');
+            return;
+        }
+
+        setLoading(true);
+        showStatus('Signing in...');
+
+        try {
+            // Try sign in first
+            const cred = await signInWithEmailAndPassword(firebaseAuth, email, password);
+            await sendTokenToBackend(cred.user);
+        } catch (signInErr) {
+            if (signInErr.code === 'auth/user-not-found' || signInErr.code === 'auth/invalid-credential') {
+                // Auto-register new user
+                showStatus('Creating your account...');
+                try {
+                    const cred = await createUserWithEmailAndPassword(firebaseAuth, email, password);
+                    await sendTokenToBackend(cred.user);
+                } catch (signUpErr) {
+                    showError(firebaseErrorMsg(signUpErr.code));
+                    setLoading(false);
+                }
+            } else {
+                showError(firebaseErrorMsg(signInErr.code));
+                setLoading(false);
+            }
+        }
+    }
+
+    window.signInWithGoogle = async function() {
+        setLoading(true);
+        showStatus('Opening Google sign-in...');
+        try {
+            const result = await signInWithPopup(firebaseAuth, googleProvider);
+            await sendTokenToBackend(result.user);
+        } catch (err) {
+            if (err.code === 'auth/popup-closed-by-user') {
+                showError('Sign-in cancelled. Please try again.');
+            } else {
+                showError(firebaseErrorMsg(err.code));
+            }
+            setLoading(false);
+        }
+    }
+
+    function firebaseErrorMsg(code) {
+        const msgs = {
+            'auth/wrong-password': 'Incorrect password. Please try again.',
+            'auth/invalid-email': 'Invalid email address.',
+            'auth/email-already-in-use': 'Account already exists. Please sign in.',
+            'auth/weak-password': 'Password must be at least 6 characters.',
+            'auth/too-many-requests': 'Too many attempts. Please wait and try again.',
+            'auth/network-request-failed': 'Network error. Check your connection.',
+            'auth/invalid-credential': 'Incorrect email or password.',
+        };
+        return msgs[code] || 'Something went wrong. Please try again.';
+    }
+</script>
+
+</body>
+</html>

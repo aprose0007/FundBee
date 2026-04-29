@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<title>Fund Bee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+
+function toggleDropdown() {
+
+var menu = document.getElementById("loanMenu");
+var arrow = document.getElementById("arrow");
+
+menu.classList.toggle("show");
+
+if(menu.classList.contains("show")){
+arrow.style.transform="rotate(-135deg)";
+}
+else{
+arrow.style.transform="rotate(45deg)";
+}
+
+}
+
+
+/* Close if clicked outside */
+
+window.onclick = function(e) {
+
+if (!e.target.closest('.dropdown')) {
+
+document.getElementById("loanMenu").classList.remove("show");
+
+document.getElementById("arrow").style.transform="rotate(45deg)";
+
+}
+
+}
+
+</script>
+
+<style>
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#f5f7fb;
+}
+
+
+/* NAVBAR */
+
+nav{
+background:black;
+padding:10px 40px;
+height:69px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.nav-btn{   
+background:black;
+color:white;
+padding:6px 20px;
+border:2px solid #78be21;   /* green border */
+border-radius:6px;
+font-size:18px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+margin-left:25px;
+transition:0.3s;
+}
+
+
+/* LOGO */
+
+.logo-container{
+display:flex;
+align-items:center;
+}
+
+.f-icon{
+width:120px;
+height:88px;
+margin-right:-40px;
+position:relative;
+top:-px;
+margin-left:-35px;
+}
+
+.logo-text{
+width:230px;
+margin-left:-40px;
+margin-top:15px;
+}
+
+
+/* MENU */
+
+.menu a{
+color:white;
+margin-left:25px;
+margin-top:8px;
+text-decoration:none;
+font-size:19px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+cursor:pointer;
+}
+
+.menu a:not(.nav-btn):hover {
+   color: #78be21;
+}
+
+/* Arrow Style (MoneyView Style) */
+
+.arrow{
+display:inline-block;
+margin-left:6px;
+border:solid white;
+border-width:0 2px 2px 0;
+padding:4px;
+transform:rotate(45deg);
+transition:0.3s;
+}
+
+/* Rotate upward */
+
+.dropdown:hover .arrow{
+transform:rotate(-135deg);
+}
+
+
+/* Dropdown Box */
+
+.dropdown{
+position:relative;
+display:inline-block;
+ /* IMPORTANT prevents disappearing */
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background:white;
+min-width:200px;
+border-radius:8px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+top:35px;
+}
+
+.calculator-dropdown{
+display:none;
+position:absolute;
+background:white;
+min-width:260px;   /* 👈 change size here */
+border-radius:10px;
+box-shadow:0px 5px 20px rgba(0,0,0,0.25);
+top:35px;
+padding:10px 0;
+}
+
+.dropdown-content a{
+color:black;
+padding:15px;
+display:block;
+font-size:16px;
+margin-left:5px;
+}
+
+.calculator-dropdown a{
+color:black;
+padding:15px;
+display:block;
+font-size:16px;
+margin-left:5px;
+}
+
+.dropdown-content a:hover{
+background:#f2f2f2;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+
+}
+
+.dropdown:hover .calculator-dropdown{
+display:block;
+}   
+
+.arrow{
+display:inline-block;
+margin-left:8px;
+
+border:solid white;
+border-width:0 2px 2px 0;
+
+padding:4px;
+
+transform:rotate(45deg);
+
+transition:transform 0.3s ease;
+}
+
+.dropdown a{
+display:flex;
+align-items:center;
+}
+
+
+/* Rotate when hovering dropdown */
+
+.dropdown:hover .arrow{
+
+transform:rotate(-135deg);
+
+}
+
+
+/* HERO */
+
+.hero{
+display:flex;
+justify-content:center;
+padding:60px;
+background:white;
+}
+
+.hero-container{
+display:flex;
+align-items:center;
+justify-content:space-around;
+}
+
+
+
+/* HERO IMAGE */
+
+.hero-image img{
+width:600px;
+animation:float 4s ease-in-out infinite;
+position:relative;
+top:-40px;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0px);}
+}
+
+
+
+/* HERO TEXT */
+
+.hero-text{
+width:500px;
+position:relative;
+top:-110px;
+}
+
+.hero-text h1{
+font-size:50px;
+font-weight:650;
+}
+
+.hero-text p{
+font-size:20px;
+color:gray;
+}
+
+
+
+/* FEATURES */
+
+.features{
+display:flex;
+justify-content:center;
+margin-top:50px;
+flex-wrap:wrap;
+}
+
+.card{
+width:250px;
+margin:20px;
+padding:25px;
+box-shadow:0px 0px 15px lightgray;
+border-radius:12px;
+background:white;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+
+/* FOOTER */
+
+footer{
+margin-top:40px;
+background:black;
+color:white;
+text-align:center;
+padding:18px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo-container">
+
+<img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+
+<img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+
+</div>
+
+<div class="menu">
+
+<a href="/">Home</a>
+
+
+<div class="dropdown">
+
+<a href="#" onclick="toggleDropdown()">
+Loans <span class="arrow" id="arrow"></span>
+</a>
+
+<div class="dropdown-content" id="loanMenu">
+
+<a href="/loans">Personal Loan</a>
+<a href="/loans">Education Loan</a>
+<a href="/loans">Business Loan</a>
+<a href="/loans">Two Wheeler Loan</a>
+
+
+
+</div>
+
+</div>
+
+<div class="dropdown">
+
+<a href="#">
+Calculator <span class="arrow"></span>
+</a>
+
+<div class="calculator-dropdown">
+<a href="/calculator/personal">Personal Loan EMI Calculator</a>
+<a href="/calculator/education">Education Loan EMI Calculator</a>
+<a href="/calculator/business">Business Loan EMI Calculator</a>
+<a href="/calculator/two-wheeler">Bike Loan EMI Calculator</a>
+</div>
+
+</div>
+
+<a href="/repayment">Repayment</a>
+
+<a href="/about">About Us</a>
+
+<a href="/contact">Contact</a>
+
+<a href="/auth" class="nav-btn">Sign In</a>
+
+
+</div>
+
+</nav>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>About Us - Fund Bee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#ffffff;
+}
+
+/* TOP BANNER */
+
+.banner{
+background:#78be21;
+padding:80px 0;
+text-align:center;
+color:black;
+}
+
+.banner h1{
+margin:0;
+font-size:36px;
+font-weight:300;
+letter-spacing:1px;
+font-family:'Arial', sans-serif;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb{
+margin:30px 80px;
+font-size:14px;
+color:gray;
+}
+
+.breadcrumb span{
+background:#f2f2f2;
+padding:8px 15px;
+border-radius:20px;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+text-align:center;
+margin-top:10px;
+}
+
+.section-title h2{
+font-size:28px;
+margin-bottom:5px;
+}
+
+.underline{
+width:60px;
+height:3px;
+background:#78be21;
+margin:0 auto 20px;
+}
+
+/* CONTENT */
+
+.content{
+max-width:900px;
+margin:20px auto;
+padding:0 20px;
+font-size:16px;
+line-height:1.8;
+color:#444;
+text-align:justify;
+}
+
+/* SECTION */
+.investor-section{
+text-align:center;
+padding:80px 20px;
+background:#ffffff;
+}
+
+.investor-section h2{
+font-size:32px;
+margin-bottom:50px;
+}
+
+/* MAIN CIRCLE AREA */
+.investor-circle{
+position:relative;
+width:500px;
+height:500px;
+margin:0 auto;
+}
+
+/* CENTER LOGO */
+.center-logo{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+width:90px;
+height:90px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:black;
+z-index:2;
+}
+/* CENTER GLOW */
+.center-logo{
+animation:centerGlow 2s ease-in-out infinite;
+}
+
+@keyframes centerGlow{
+0%{
+box-shadow:0 0 0 rgba(0,200,150,0);
+}
+15%{
+box-shadow:0 0 30px rgba(0,200,150,0.9);
+}
+40%{
+box-shadow:0 0 10px rgba(0,200,150,0.4);
+}
+100%{
+box-shadow:0 0 0 rgba(0,200,150,0);
+}
+}
+
+.center-logo img{
+width:200px;
+}
+
+/* INNER GLOW CIRCLE */
+.center-logo::before{
+content:"";
+position:absolute;
+width:150px;
+height:150px;
+border-radius:50%;
+background:rgba(0,200,150,0.15);
+z-index:-1;
+}
+
+/* OUTER STROKE CIRCLE (WAVE EFFECT) */
+.center-logo::after{
+content:"";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%) scale(1);
+width:180px;
+height:180px;
+border-radius:50%;
+border:2px solid #00c896;
+
+opacity:0.7;
+z-index:-2;
+
+/* 🔥 ANIMATION */
+animation:outerWave 2.5s ease-out infinite;
+}
+
+/* WAVE KEYFRAMES */
+@keyframes outerWave{
+0%{
+transform:translate(-50%, -50%) scale(0.8);
+opacity:0.4;
+box-shadow:0 0 10px #00c896;
+}
+50%{
+transform:translate(-50%, -50%) scale(1.2);
+opacity:0.4;
+box-shadow:0 0 20px #00c896;
+}
+}
+
+
+/* HOVER */
+.center-logo:hover{
+transform:translate(-50%, -50%) scale(1.08);
+box-shadow:0 0 30px rgba(0,200,150,0.4);
+}
+
+/* INVESTORS COMMON STYLE */
+.investor{
+position:absolute;
+font-size:18px;
+font-weight:500;
+}
+
+/* POSITIONS */
+.top-left{
+top:20px;
+left:40px;
+color:#d46a2c;
+}
+
+.top-right{
+top:20px;
+right:40px;
+}
+
+.bottom-left{
+bottom:80px;
+left:20px;
+}
+
+.bottom-right{
+bottom:80px;
+right:20px;
+color:#5b2ca0;
+}
+
+.bottom-center{
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+}
+
+
+.top-left::before{
+right:-90px;
+}
+
+.top-right::before{
+left:-90px;
+}
+
+.bottom-left::before{
+right:-90px;
+}
+
+.bottom-right::before{
+left:-90px;
+}
+
+/* ===== CONNECTOR SVG LINES ===== */
+.connector-svg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+/* Animated lines */
+.connector-line{
+stroke:#00c896;
+stroke-width:2;
+fill:none;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-dasharray:400;
+stroke-dashoffset:400;
+animation:drawLine 2s ease forwards;
+}
+
+@keyframes drawLine{
+to{ stroke-dashoffset:0; }
+}
+
+/* Moving dots */
+.connector-dot{
+fill:#00c896;
+}
+
+.connector-dot animateMotion{
+animation: none;
+}
+
+/* ===== CENTER LOGO HOVER EFFECT ===== */
+.center-logo{
+transition:transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.center-logo:hover{
+transform:translate(-50%, -50%) scale(1.1);
+box-shadow:0 0 25px rgba(0,200,150,0.6);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP BANNER -->
+
+<div class="banner">
+<h1>WHO ARE WE</h1>
+</div>
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+<span>Home / About Us</span>
+</div>
+
+<!-- OUR STORY -->
+
+<div class="section-title">
+<h2>Our Story</h2>
+<div class="underline"></div>
+</div>
+
+<div class="content">
+
+<p>
+Fund Bee is a modern digital lending platform designed to make personal finance simple, fast, and accessible for everyone. We provide instant personal loans to both salaried and self-employed individuals, helping them meet their financial needs without delays or complications.
+</p>
+
+<p>
+Whether it’s handling unexpected medical expenses, funding education, planning travel, or managing personal commitments, Fund Bee ensures a seamless borrowing experience. Our platform is built to offer loan amounts starting from ₹6,000 up to ₹10 Lakhs, tailored to suit individual requirements.
+</p>
+
+<p>
+We focus on minimizing paperwork and eliminating long waiting times. With our fully digital process, users can complete their loan application within minutes. From registration to loan approval and disbursement, everything is handled online, making the process quick, secure, and hassle-free.
+</p>
+
+<p>
+At Fund Bee, we understand that financial needs can arise anytime. That’s why we aim to provide instant approvals and direct bank transfers, ensuring that funds reach users when they need them the most. Our goal is to become a trusted financial partner by delivering convenience, transparency, and reliability.
+</p>
+
+<p>
+We believe in empowering individuals by giving them quick access to credit, helping them achieve their goals without unnecessary stress. With continuous innovation and a customer-first approach, Fund Bee is committed to redefining the future of digital lending.
+</p>
+
+</div>
+
+<div class="investor-section">
+
+    <h2>We are backed by top investors</h2>
+
+    <div class="investor-circle">
+
+        <!-- CENTER LOGO -->
+        <div class="center-logo">
+            <img src="{{ url_for('static', filename='images/f-logo.png') }}">
+        </div>
+
+        <!-- INVESTORS -->
+        <div class="investor top-left">TIGER GLOBAL</div>
+        <div class="investor top-right">Winter Capital</div>
+        <div class="investor bottom-left">Ribbit Capital</div>
+        <div class="investor bottom-right">Accel</div>
+        <div class="investor bottom-center">Evolvence India</div>
+
+        <svg class="connector-svg" viewBox="0 0 500 500">
+
+<!-- TOP LEFT (Tiger Global) -->
+<path class="connector-line"
+d="M250 250 L210 210 L170 210 L120 100" />
+<circle r="4" class="connector-dot">
+<animateMotion dur="2s" repeatCount="indefinite"
+path="M250 250 L210 210 L170 210 L120 100" />
+</circle>
+
+<!-- TOP RIGHT (Winter Capital) -->
+<path class="connector-line"
+d="M250 250 L290 210 L330 210 L380 100" />
+<circle r="4" class="connector-dot">
+<animateMotion dur="2s" repeatCount="indefinite"
+path="M250 250 L290 210 L330 210 L380 100" />
+</circle>
+
+<!-- BOTTOM LEFT (Ribbit) -->
+<path class="connector-line"
+d="M250 250 L210 290 L160 290 L100 380" />
+<circle r="4" class="connector-dot">
+<animateMotion dur="2s" repeatCount="indefinite"
+path="M250 250 L210 290 L160 290 L100 380" />
+</circle>
+
+<!-- BOTTOM RIGHT (Accel) -->
+<path class="connector-line"
+d="M250 250 L290 290 L340 290 L400 380" />
+<circle r="4" class="connector-dot">
+<animateMotion dur="2s" repeatCount="indefinite"
+path="M250 250 L290 290 L340 290 L400 380" />
+</circle>
+
+<!-- BOTTOM CENTER (Evolvence) -->
+<path class="connector-line"
+d="M250 250 L250 300 L250 380 L250 450" />
+<circle r="4" class="connector-dot">
+<animateMotion dur="2s" repeatCount="indefinite"
+path="M250 250 L250 300 L250 380 L250 450" />
+</circle>
+
+</svg>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+<footer>
+
+© 2026 Fund Bee | Loan Management System
+
+</footer>
+
+
+
+
+</body>
+</html>

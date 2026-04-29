@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Loans - Fund Bee</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Inter',sans-serif;
+background:#f5f7fb;
+}
+
+
+/* NAVBAR SAME AS HOME */
+
+nav{
+background:black;
+padding:10px 40px;
+height:69px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.nav-btn{   
+background:black;
+color:white;
+padding:6px 20px;
+border:2px solid #78be21;   /* green border */
+border-radius:6px;
+font-size:18px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+margin-left:25px;
+transition:0.3s;
+}
+
+
+.logo-container{
+display:flex;
+align-items:center;
+}
+
+.f-icon{
+width:120px;
+height:88px;
+margin-right:-40px;
+position:relative;
+top:-px;
+margin-left:-35px;
+}
+
+.logo-text{
+width:230px;
+margin-left:-40px;
+margin-top:15px;
+}
+
+
+.menu a{
+color:white;
+margin-left:25px;
+margin-top:8px;
+text-decoration:none;
+font-size:19px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+cursor:pointer;
+letter-spacing: 0.5px;
+}
+
+.menu a:hover{
+color:#78be21;
+}
+
+/* Arrow Style (MoneyView Style) */
+
+.arrow{
+display:inline-block;
+margin-left:6px;
+border:solid white;
+border-width:0 2px 2px 0;
+padding:4px;
+transform:rotate(45deg);
+transition:0.3s;
+}
+
+/* Rotate upward */
+
+.dropdown:hover .arrow{
+transform:rotate(-135deg);
+}
+
+
+/* Dropdown Box */
+
+.dropdown{
+position:relative;
+display:inline-block;
+ /* IMPORTANT prevents disappearing */
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background:white;
+min-width:200px;
+border-radius:12px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+top:100%;
+left: 0;
+ z-index: 999;  
+ padding: 15px 0;
+ overflow: hidden; 
+}
+
+.calculator-dropdown{
+display:none;
+position:absolute;
+background:white;
+min-width:260px;   /* 👈 change size here */
+border-radius:12px;
+box-shadow:0px 5px 20px rgba(0,0,0,0.25);
+top:100%;
+left: 0;
+ z-index: 999; 
+padding:15px 0;
+overflow: hidden;   
+}
+
+.dropdown-content a{
+color:black;
+padding:15px 20px;
+display:block;
+font-size:16px;
+margin-left:-5px;
+}
+
+.calculator-dropdown a{
+color:black;
+padding:23px;
+display:block;
+font-size:16px;
+margin-left: -10px;
+margin-right:-40px;
+
+}
+
+.dropdown-content a:hover{
+background:#f2f2f2;
+}
+
+.calculator-dropdown a:hover{
+  background:#f2f2f2; 
+}
+
+
+.dropdown:hover .dropdown-content{
+display:block;
+
+}
+
+.dropdown:hover .calculator-dropdown{
+display:block;
+}   
+
+.arrow{
+display:inline-block;
+margin-left:8px;
+
+border:solid white;
+border-width:0 2px 2px 0;
+
+padding:4px;
+
+transform:rotate(45deg);
+
+transition:transform 0.3s ease;
+}
+
+.dropdown a{
+display:flex;
+align-items:center;
+}
+
+
+/* Rotate when hovering dropdown */
+
+.dropdown:hover .arrow{
+
+transform:rotate(-135deg);
+
+}
+
+
+
+
+.loan-image{
+width:100vw;
+max-width:100vw;
+height:400px;
+margin-left:0px;
+margin-right:0px;
+display:block;
+margin-top:-10px;
+margin-bottom:-10px;
+border-radius:1px;
+object-fit:cover; 
+}
+
+/* LOAN PAGE */
+
+.loan-hero{
+background:white;
+padding:60px;
+text-align:center;
+
+}
+
+.loan-hero h1{
+font-size:15px;
+}
+
+.loan-section{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+width:100%;
+overflow:hidden;
+margin-bottom:100px;
+}
+
+.loan-section,
+.loan-content {
+  background-color: #ffffff !important;
+}
+
+/* CONTENT */
+.loan-content {
+  text-align: center;
+  margin-top: 30px;   /* 🔥 THIS moves content down */
+  padding: 20px;
+}
+
+.loan-content h1 {
+  position: relative;
+  top: -20px;   /* move only the heading up */
+}
+
+.loan-content h1 {
+  font-size: 28px;   /* increase from 15px */
+  margin-bottom: -10px;
+  
+}
+
+.loan-content p {
+  margin: 12px 0;   /* space between each line */
+  line-height: 1.6; /* makes text breathable */
+}
+
+
+
+.loan-card{
+width:280px;
+background:white;
+margin:20px;
+padding:25px;
+border-radius:12px;
+box-shadow:0px 0px 15px white;
+text-align:center;
+transition:0.3s;
+}
+
+.loan-card:hover{
+transform:translateY(-10px);
+}
+
+.loan-btn{
+background:black;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
+
+}
+
+.loan-btn:hover{
+background:#78be21;
+}
+
+
+.features {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fff;
+  margin-top:-100px;
+}
+
+.features h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  margin-top: 5px;
+  position: relative;
+}
+
+.features h2::after {
+  content: "";
+  width: 50px;
+  height: 3px;
+  background: #7ebe21;
+  display: block;
+  margin: 8px auto 0;
+}
+
+.subtitle {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* GRID LAYOUT */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 2000px;
+  margin: auto;
+}
+
+/* EACH BOX */
+.feature-box {
+  text-align: center;
+}
+
+/* ICON STYLE */
+.icon {
+  font-size: 35px;
+  color: #78be21;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.feature-box p {
+  font-size: 14px;
+  color: gray;
+}
+
+.eligibility-section {
+  padding: 60px  20px 20px;
+  text-align: center;
+  background: #fff;
+  margin-top:-30px;
+ 
+}
+
+.eligibility-section h2 {
+  font-size: 27px;   /* increase size */
+}
+
+.eligibility-section h2 {
+  margin-bottom: 10px;
+   max-width:2000px;
+   margin-left:30px;
+}
+
+.eligibility-section h2::after {
+  content: "";
+  width: 100px;
+  height: 3px;
+  background: #7ebe21;
+  display: block;
+  margin: 8px auto 0;
+}
+
+.subtitle {
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  color: #666;
+}
+
+.eligibility-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;          /* full width */
+  max-width: 1200px;    /* increase width */
+  margin: 0 auto;
+  padding: 0 40px;      /* 🔥 pushes content to edges */
+}
+
+.column {
+  width: 45%;
+  text-align: left;
+}
+
+.column h3 {
+  margin-bottom: 10px;
+}
+
+.column h3::after{
+    content: "";
+  width: 100px;
+  height: 3px;
+  background: #7ebe21;
+  display: block;
+  margin: 8px auto 0;
+  margin-left:1px;
+}
+
+.column ul {
+  padding-left: 20px;
+}
+
+.column li {
+  margin-bottom: 18px;
+  
+}
+.column:last-child {
+  margin-right: -80px;
+}
+.column:first-child {
+  margin-left: -20px;
+}
+
+
+
+.charges-section {
+  padding: 60px 20px;
+  background: #fff;
+   margin-top: -90px; 
+  
+}
+
+.charges-container .column:first-child {
+  margin-left: -66px;   /* 🔥 moves heading + list together */
+}
+
+.charges-container .column:last-child {
+  margin-top: 40px;   /* 🔥 moves right side down */
+}
+
+
+/* container */
+.charges-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+/* columns */
+.column {
+  width: 50%;
+  text-align: left;
+}
+
+/* headings */
+.column h3 {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+
+.full-line {
+  display: block;
+  width: 100%;
+  height: 1px !important;
+  background: silver;
+  position: relative;
+  z-index: 10;
+
+}
+
+
+/* yellow underline */
+.column h3::after {
+  content: "";
+  width: 50px;
+  height: 3px;
+  background: #76be21;
+  display: block;
+  margin-top: 5px;
+}
+
+/* list */
+.column ul {
+  padding-left: 20px;
+}
+
+.column li {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* sub text */
+.column span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* FOOTER */
+
+footer{
+background: 				#228B22;
+color:white;
+text-align:center;
+padding:30px;
+
+}
+
+/* Align text + button */
+.footer-content {
+  display: flex;
+  justify-content: space-between;  /* 🔥 text left, button right */
+  align-items: center;
+}
+
+/* Text */
+.footer-content p {
+  margin: 0;
+  font-size: 19px;
+  margin-left:330px;
+  font-weight: 500;
+}
+
+
+/* Button */
+.footer-btn {
+  background: black;
+  color: white;
+  border:none;
+  padding: 15px 22px;
+  border-radius:5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-right:350px;
+   letter-spacing: 0.2px;
+}
+
+.footer-btn:hover {
+  background: black;
+  transform: translateY(-2px);
+}
+
+.mega-footer {
+  background: #111;
+  color: silver;
+  padding: 50px 40px;
+  font-family: ''Verdana', sans-serif;
+}
+/* TOP SECTION */
+.mega-top {
+  display: flex;
+  justify-content:space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* Columns */
+.col {
+  min-width: 180px;
+   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.col h2 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.col h4 {
+  color: silver;
+  margin-bottom: 15px;
+  position: relative;
+  font-size:20px;
+   margin-top: 20px;
+}
+
+.col h2,
+.col h4 {
+  margin-bottom: 22px;   /* ⬅️ more space like screenshot */
+}
+
+
+/* Yellow underline */
+.col h4::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: #228B22;
+  margin-top: 8px;
+  margin-left:0px;
+}
+
+/* Lists */
+.col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px; 
+}
+
+.col ul li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  padding-left: 0;
+  line-height: 1.6; 
+   letter-spacing: 0.2px;
+}
+
+.col ul li:hover {
+  color: #228B22;
+  transform: translateX(4px);
+}
+
+.icon-list li {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+/* ICON */
+.icon-list li i {
+  width: 20px;
+  color: #aaa;
+  font-size: 15px;
+}
+
+/* TEXT */
+.icon-list li span {
+  margin-left: 8px !important;    /* 🔥 THIS creates the visible space */
+}
+
+/* Hover */
+.icon-list li:hover i {
+  color: #00c896;
+}
+
+/* BOTTOM SECTION */
+.mega-bottom {
+  margin-top: 40px;
+  border-top: 1px solid  gray;
+  padding-top: 50px;
+  text-align: left !important;
+   margin-left: -40px;
+  margin-right: -40px;
+
+
+
+}
+
+.link-block {
+  display: grid;
+  grid-template-columns: 240px 1fr; /* 🔥 FIXED LEFT COLUMN */
+  align-items: flex-start;
+  column-gap: 70px;
+  margin-bottom: 40px; 
+}
+
+/* LEFT SIDE (titles) */
+.link-block h4 {
+  color: silver;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0;
+  margin-left: 70px;
+  margin-right:-90px;
+
+}
+
+/* RIGHT SIDE (links) */
+.link-block p {
+  color: silver;
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 500;   /* 🔥 slightly bold like screenshot */
+  margin: 0;
+  margin-left: 50px;
+   margin-right: 70px;
+    letter-spacing: 0.2px;
+}
+
+.col {
+  text-align: left !important;   /* ✅ force left alignment */
+}
+
+.col ul {
+  text-align: left !important;   /* ✅ ensure list is left aligned */
+}
+
+.col ul li {
+  text-align: left !important;   /* ✅ fix each item */
+}
+
+.mega-footer-bottom {
+  margin-top: 40px;
+  padding-top: 15px;
+
+  display: flex;
+  justify-content: space-between;  /* 🔥 pushes left & right */
+  align-items: center;
+  flex-wrap: wrap; /* safe for smaller screens */
+}
+
+.mega-footer-bottom p {
+  font-size: 15px;
+  color: #888;
+  margin: 0;
+  margin-left:25px;
+  margin-right:25px;
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo-container">
+
+<img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+
+<img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+
+</div>
+
+
+<div class="menu">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+
+<a href="/loans">
+Loans <span class="arrow"></span>
+</a>
+
+<div class="dropdown-content">
+
+<a href="/personal-loan">Personal Loan</a>
+<a href="/education-loan">Education Loan</a>
+<a href="/business-loan">Business Loan</a>
+<a href="/two-wheeler-loan">Two Wheeler Loan</a>
+
+
+</div>
+
+</div>
+
+<div class="dropdown">
+
+<a href="#">
+Calculator <span class="arrow"></span>
+</a>
+
+<div class="calculator-dropdown">
+<a href="/calculator/personal">Personal Loan EMI Calculator</a>
+<a href="/calculator/education">Education Loan EMI Calculator</a>
+<a href="/calculator/business">Business Loan EMI Calculator</a>
+<a href="/calculator/two-wheeler">Bike Loan EMI Calculator</a>
+</div>
+
+</div>
+
+<a href="/repayment">Repayment</a>
+<a href="/about">About Us</a>
+<a href="/auth" class="nav-btn">Sign In</a>
+
+</div>
+
+</nav>
+
+<div class="loan-section">
+
+<div class="loan-container">
+
+<div class="loan-image">
+
+<img src="{{ url_for('static', filename='images/education loan image.jpg') }}" class="loan-image">
+
+</div>
+
+<div class="loan-content">
+
+<h1>Education Loan</h1>
+
+
+
+
+<p>Loan Amount: ₹50,000 – ₹20,00,000</p>
+<p>Interest Rate starting from 8%</p>
+<p>Flexible Tenure: 12 – 60 Months<p>
+<p>Moratorium Period Available<p>
+<p>Quick Processing with Minimal Documents</p>
+
+
+<button class="apply-btn loan-btn" onclick="window.location.href='/auth'">
+Apply Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+<section class="features">
+  <h2>Features And Benefits</h2>
+  <p class="subtitle">
+    Discover the best features designed to provide a smooth and hassle-free experience...
+  </p>
+
+  <div class="features-grid">
+
+    <div class="feature-box">
+      <i class="fa-solid fa-mobile-screen-button icon"></i>
+      <p>100% online process</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-sack-dollar icon"></i>
+      <p>Loans from ₹6,000 to ₹10 Lakhs</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-file-circle-check icon"></i>
+      <p>Hassle-free documentation</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-headset icon"></i>
+      <p>Available 24x7</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-clock icon"></i>
+      <p>Loan disbursal in minutes</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-percent icon"></i>
+      <p>Interest rates from 12% to 28.5%</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="eligibility-section">
+  <h2>Eligibility & Documentation For Instant Personal Loans Online</h2>
+  <p class="subtitle">
+    Learn about the eligibility requirements and necessary documentation for quick loan approval.
+  </p>
+
+  <div class="eligibility-container">
+
+    <!-- LEFT -->
+    <div class="column">
+      <h3>Features</h3>
+      <ul>
+        <li>Loan amount from ₹6,000 to ₹10 Lakhs (*Maximum amount may be contingent upon Applicant’s employment and financial status)</li>
+        <li>Interest Rates ranging from 12% to 28.5% per annum</li>
+        <li>Tenure ranging from 6 months to 60 months</li>
+        <li>Processing fee up to 5.1% + GST</li>
+        <li>Quick & direct transfer to the Bank Account</li>
+        <li>No collateral or pledge of security</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="column">
+      <h3>Eligibility Criteria</h3>
+      <ul>
+        <li>Indian Citizen</li>
+        <li>Age to be 21 years and above</li>
+        <li>Minimum monthly personal income of ₹10,000</li>
+        <li>Possess Government-approved Valid Identity Proof & Address Proof </li>
+        <li>Aadhaar-linked mobile number</li>
+        <li>Active employee with regular/permanent status of employment (for salaried employees)</li>
+        <li>Aadhaar-linked mobile number</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-line"></div>
+
+<section class="charges-section">
+
+  <!-- Documents Required -->
+  <div class="charges-container">
+    
+    <div class="column">
+      <h3>Documents Required</h3>
+      <ul>
+        <li>Photograph</li>
+        <li>PAN</li>
+        <li>Address Proof (Permanent & Current Address)</li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <ul>
+        <li>Income Proof (Bank Statements reflecting Monthly Income)</li>
+        <li>Employment Proof for salaried employees (Salary Slip / Office ID / UAN authentication)</li>
+      </ul>
+    </div>
+
+  </div>
+
+<div class="full-line"></div>
+
+  <!-- Other Fee & Charges -->
+  <div class="charges-container">
+
+    <div class="column">
+      <h3>Other Fee & Charges</h3>
+
+      <ul>
+        <li><strong>Foreclosure charges</strong><br>
+          <span>Foreclosure charges of 4% of principal outstanding* + GST will be charged in case Foreclosure is opted</span>
+        </li>
+
+        <li><strong>Part-Prepayment Charges</strong><br>
+          <span>Part Prepayment Charges of 4% of principal prepaid* + GST will be charged in case Part-Prepayment is opted</span>
+        </li>
+
+        <li><strong>Penal Charges</strong><br>
+          <span>1. EMI bounce charge (1st day): 4% of principal overdue* or ₹500, whichever is lower<br>
+                2. Penal charges for 2-180 days: 36% per annum on principal overdue</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <ul>
+        <li><strong>Retained Processing Fees</strong><br>
+          <span>Credit Information Report Fees of ₹50 + GST is applied if the customer opts for receiving their Credit Information Report.</span>
+        </li>
+
+        <li><strong>Stamp Duty</strong><br>
+          <span>1. Stamp duty charges as per actuals shall be applied based on the disbursement office / branch.<br>
+
+2. The exact amount of the Stamp duty charges is disclosed upfront in the KFS (Key Fact Statement).</span>
+        </li>
+
+        <li><strong>Maintenance Cost</strong><br>
+          <span>1. Maintenance & Procurement Cost may be applied based on the disbursement office / branch.
+2. The exact amount of the Maintenance & Procurement Cost is disclosed upfront in the KFS (Key Fact Statement).</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <p>Achieve more, worry less. Start your loan journey today with FundBee</p>
+    <button class="apply-btn footer-btn">Apply Now</button>
+  </div>
+</footer>
+
+<section class="mega-footer">
+
+  <!-- TOP SECTION -->
+  <div class="mega-top">
+
+    <!-- Brand -->
+    <div class="col brand">
+      <h2>FundBee</h2>
+      <ul>
+       <li><i class="fa-solid fa-phone"></i><span>Contact Us</span></li>
+  <li><i class="fa-regular fa-circle-question"></i><span>FAQ</span></li>
+  <li><i class="fa-solid fa-shield-halved"></i><span>Responsible Lending</span></li>
+  <li><i class="fa-solid fa-user-group"></i><span>Lender Selection</span></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="col">
+      <h4>Services</h4>
+      <ul>
+        <li>Personal Loan</li>
+        <li>Business Loan</li>
+        <li>Education Loan</li>
+        <li>Two-Wheeler Loan</li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div class="col">
+      <h4>Our Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Partner With Us</li>
+        <li>Digital Lending</li>
+        <li>Digital Lead Partner</li>
+      </ul>
+    </div>
+
+    <!-- Legal -->
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li>Terms & Conditions</li>
+        <li>Privacy Policy</li>
+        <li>Grievance Redressal</li>
+        <li>Corporate Social Responsibility Policy</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM SEO LINKS -->
+  <div class="mega-bottom">
+
+    <div class="link-block">
+      <h4>Types of Personal Loans</h4>
+      <p>
+        Instant Loan | Fast Cash Loan | EMI without Credit Card |
+        Personal Loan for Self-Employed | Personal Loan for Salaried | Personal Loan for Surgery | Personal Loan for Hair Transplant | Personal Loan for Chartered Accountants | Personal Loan for Teachers | Personal Loan for Women | Low Credit Score | Private Loans | Quick Loans | Small Loan  
+      </p>
+    </div>
+
+    <div class="link-block">
+      <h4>Loan by Amount</h4>
+      <p>
+        ₹10,000 Personal Loan | ₹15,000 Personal Loan | ₹20,000 Personal Loan |
+        ₹25,000 Personal Loan | ₹30,000 Personal Loan |
+        ₹50,000 Personal Loan | ₹1 Lakh Personal Loan |
+        ₹2 Lakh Personal Loan | ₹5 Lakh Personal Loan
+      </p>
+    </div>
+
+    
+    <div class="link-block">
+      <h4>Loan For Personal Needs</h4>
+      <p>
+        ₹10,000 Personal Loan | ₹15,000 Personal Loan | ₹20,000 Personal Loan |
+        ₹25,000 Personal Loan | ₹30,000 Personal Loan |
+        ₹50,000 Personal Loan | ₹1 Lakh Personal Loan |
+        ₹2 Lakh Business Loan | ₹5 Buisness Loan | ₹8 Lakh Education Loan |  ₹10 Lakh Vehicle Loan
+      </p>
+    </div>
+
+      <div class="link-block">
+      <h4>Loan EMI Calculators</h4>
+      <p>
+       Personal Loan EMI Calculator | Education Loan EMI Calculator Loan | Business Loan EMI Calculator | Two-Wheeler Loan EMI Calculator
+    
+      </p>
+    </div>
+
+    <div class="mega-footer-bottom">
+  <p>© 2026 Finnovation Tech Solutions Pvt. Ltd.</p>
+  <p>CIN: U74900KA2016PTC086953</p>
+</div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

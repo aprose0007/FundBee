@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Fund Bee - Auth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+   html {
+    overflow-y: scroll;
+}
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#f5f7fb;
+}
+
+/* NAVBAR SAME AS INDEX */
+
+nav{
+background:black;
+padding:10px 40px;
+height:69px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.nav-btn{   
+background:black;
+color:white;
+padding:6px 20px;
+border:2px solid #78be21;
+border-radius:6px;
+font-size:18px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+margin-left:25px;
+transition:0.3s;
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+}
+
+.f-icon{
+width:120px;
+height:88px;
+margin-right:-40px;
+position:relative;
+top:-px;
+margin-left:-35px;
+}
+
+.logo-text{
+width:230px;
+margin-left:-40px;
+margin-top:15px;
+}
+
+.menu a{
+color:white;
+margin-left:25px;
+margin-top:8px;
+text-decoration:none;
+font-size:19px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+cursor:pointer;
+}
+
+.menu a:not(.nav-btn):hover {
+   color: #78be21;
+}
+
+/* Arrow Style (MoneyView Style) */
+
+.arrow{
+display:inline-block;
+margin-left:6px;
+border:solid white;
+border-width:0 2px 2px 0;
+padding:4px;
+transform:rotate(45deg);
+transition:0.3s;
+}
+
+/* Rotate upward */
+
+.dropdown:hover .arrow{
+transform:rotate(-135deg);
+}
+
+
+/* Dropdown Box */
+
+.dropdown{
+position:relative;
+display:inline-block;
+ /* IMPORTANT prevents disappearing */
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background:white;
+min-width:200px;
+border-radius:8px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+top:35px;
+}
+
+.dropdown-content a{
+color:black;
+padding:15px;
+display:block;
+font-size:16px;
+margin-left:5px;
+}
+
+.dropdown-content a:hover{
+background:#f2f2f2;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+
+}
+
+.arrow{
+display:inline-block;
+margin-left:8px;
+
+border:solid white;
+border-width:0 2px 2px 0;
+
+padding:4px;
+
+transform:rotate(45deg);
+
+transition:transform 0.3s ease;
+}
+
+.dropdown a{
+display:flex;
+align-items:center;
+}
+
+
+/* Rotate when hovering dropdown */
+
+.dropdown:hover .arrow{
+
+transform:rotate(-135deg);
+
+}
+
+
+/* MAIN AUTH SECTION */
+.auth-container{
+    display:flex;
+    min-height:calc(100vh - 69px); /* full screen minus navbar */
+    padding:40 80px;
+    margin-bottom:-40px;
+}
+
+.auth-left{
+    flex:1.2;
+    display:flex;
+    overflow:hidden; 
+    margin-right:-60px;
+    min-width:0;    /* prevents extra white gap */
+}
+
+.auth-left img{
+    width:100%;        /* IMPORTANT: not 500% */
+    height:100%;
+    object-fit:cover;
+    object-position:left 20%;  /* keeps full left side + head visible */
+    border-radius:1px;
+}
+
+/* RIGHT SECTION */
+
+.auth-right{
+flex:1;
+padding:20px 50px;
+margin-top:30px;
+margin-left:40px;
+}
+
+.auth-right h1{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:18px;
+color:#555;
+margin-bottom:30px;
+}
+
+/* PRODUCT CARDS */
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.product-card{
+background:#f8f8f8;
+padding:20px;
+border-radius:12px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-6px);
+}
+
+.product-card h3{
+margin:0;
+font-size:18px;
+}
+
+.product-card p{
+margin:5px 0;
+color:gray;
+}
+
+.know-more{
+margin-top:10px;
+color:#78be21;
+font-weight:600;
+cursor:pointer;
+}
+
+/* BOTTOM BUTTON */
+
+.login-btn{
+margin-top:40px;
+text-align:center;
+}
+
+.login-btn button{
+background:#78be21;
+border:none;
+padding:15px 60px;
+border-radius:40px;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+}
+
+.login-btn button:hover{
+background:#78be21;
+}
+
+/* FOOTER SAME */
+
+footer{
+margin-top:40px;
+background:black;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR (SAME AS INDEX) -->
+
+<nav>
+
+<div class="logo-container">
+<img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+<img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+</div>
+
+<div class="menu">
+<a href="/">Home</a>
+
+<div class="dropdown">
+
+<a href="#" onclick="toggleDropdown()">
+Loans <span class="arrow" id="arrow"></span>
+</a>
+
+<div class="dropdown-content" id="loanMenu">
+
+<a href="/loans">Personal Loan</a>
+<a href="/loans">Education Loan</a>
+<a href="/loans">Business Loan</a>
+<a href="/loans">Two Wheeler Loan</a>
+
+</div>
+</div>
+
+
+<a href="/calculators">Calculators</a>
+<a href="/repayment">Repayment</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+<a href="/auth" class="nav-btn">Sign In</a>
+</div>
+
+</nav>
+
+<!-- AUTH SECTION -->
+
+<div class="auth-container">
+
+<div class="auth-left">
+   <img src="{{ url_for('static', filename='images/loan image.jpg') }}" alt="">
+</div>
+
+<div class="auth-right">
+
+<h1>Our Products</h1>
+<div class="subtitle">Get instant Loan upto ₹10 Lakhs</div>
+
+<div class="card-container">
+
+<div class="product-card">
+<h3>Up to ₹1,00,000</h3>
+<p>Personal Loan</p>
+<div class="know-more">KNOW MORE →</div>
+</div>
+
+<div class="product-card">
+<h3>Up to ₹5,00,000</h3>
+<p>Business Loan</p>
+<div class="know-more">KNOW MORE →</div>
+</div>
+
+<div class="product-card">
+<h3>Up to ₹8,00,000</h3>
+<p>Eductaion</p>
+<div class="know-more">KNOW MORE →</div>
+</div>
+
+<div class="product-card">
+<h3>Up to ₹10,00,000</h3>
+<p>Two Wheeler Loan</p>
+<div class="know-more">KNOW MORE →</div>
+</div>
+
+</div>
+
+<div class="login-btn">
+     <button onclick="window.location.href='/login'">
+        Login / Signup with Mobile
+        </button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Fund Bee | Loan Management System
+</footer>
+
+</body>
+</html>

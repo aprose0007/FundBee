@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Loans - Fund Bee</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Inter',sans-serif;
+background:white;
+}
+
+
+/* NAVBAR SAME AS HOME */
+
+nav{
+background:black;
+padding:10px 40px;
+height:69px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.nav-btn{   
+background:black;
+color:white;
+padding:6px 20px;
+border:2px solid #78be21;   /* green border */
+border-radius:6px;
+font-size:18px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+margin-left:25px;
+transition:0.3s;
+}
+
+
+.logo-container{
+display:flex;
+align-items:center;
+}
+
+.f-icon{
+width:120px;
+height:88px;
+margin-right:-40px;
+position:relative;
+top:-px;
+margin-left:-35px;
+}
+
+.logo-text{
+width:230px;
+margin-left:-40px;
+margin-top:15px;
+}
+
+
+.menu a{
+color:white;
+margin-left:25px;
+margin-top:8px;
+text-decoration:none;
+font-size:19px;
+font-family:'Nunito',sans-serif;
+font-weight:600;
+cursor:pointer;
+}
+
+.menu a:hover{
+color:#78be21;
+}
+
+
+/* DROPDOWN */
+
+.dropdown{
+position:relative;
+display:inline-block;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background:white;
+min-width:200px;
+border-radius:8px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+top:35px;
+}
+
+.dropdown-content a{
+color:black;
+padding:15px;
+display:block;
+font-size:16px;
+margin-left:5px;
+}
+
+.dropdown-content a:hover{
+background:#f2f2f2;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+.arrow{
+display:inline-block;
+margin-left:8px;
+
+border:solid white;
+border-width:0 2px 2px 0;
+
+padding:4px;
+
+transform:rotate(45deg);
+
+transition:transform 0.3s ease;
+}
+
+.dropdown a{
+display:flex;
+align-items:center;
+}
+
+
+/* Rotate when hovering dropdown */
+
+.dropdown:hover .arrow{
+
+transform:rotate(-135deg);
+
+}
+
+.loan-image{
+width:100vw;
+max-width:100vw;
+height:400px;
+margin-left:0px;
+margin-right:0px;
+display:block;
+margin-top:-10px;
+margin-bottom:-10px;
+border-radius:1px;
+object-fit:cover; 
+}
+
+/* LOAN PAGE */
+
+.loan-hero{
+background:white;
+padding:60px;
+text-align:center;
+}
+
+.loan-hero h1{
+font-size:45px;
+}
+
+.loan-section{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+width:100%;
+overflow:hidden;
+}
+
+
+.loan-card{
+width:280px;
+background:white    ;
+margin:20px;
+padding:25px;
+border-radius:12px;
+box-shadow:0px 0px 15px lightgray;
+text-align:center;
+transition:0.3s;
+}
+
+.loan-card:hover{
+transform:translateY(-10px);
+}
+
+.apply-btn{
+background:black;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.apply-btn:hover{
+background:#78be21;
+}
+
+
+.features {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fff;
+}
+
+.features h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.features h2::after {
+  content: "";
+  width: 50px;
+  height: 3px;
+  background: #f4b400; /* yellow line */
+  display: block;
+  margin: 8px auto 0;
+}
+
+.subtitle {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* GRID LAYOUT */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* EACH BOX */
+.feature-box {
+  text-align: center;
+}
+
+/* ICON STYLE */
+.icon {
+  font-size: 32px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.feature-box p {
+  font-size: 14px;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER */
+
+footer{
+margin-top:40px;
+background:black;
+color:white;
+text-align:center;
+padding:18px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo-container">
+
+<img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+
+<img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+
+</div>
+
+
+<div class="menu">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+
+<a href="/loans">
+Loans <span class="arrow"></span>
+</a>
+
+<div class="dropdown-content">
+
+<a href="/personal-loan">Personal Loan</a>
+<a href="/education-loan">Education Loan</a>
+<a href="/business-loan">Business Loan</a>
+<a href="/two-wheeler-loan">Two Wheeler Loan</a>
+
+
+</div>
+
+</div>
+
+<a href="/calculator">Calculators</a>
+<a href="/repayment">Repayment</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+<a href="/auth" class="nav-btn">Sign In</a>
+
+</div>
+
+</nav>
+
+
+
+
+
+
+<footer>
+
+© 2026 Fund Bee | Loan Management System
+
+</footer>
+
+
+</body>
+</html>

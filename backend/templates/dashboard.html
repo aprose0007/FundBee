@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - Fund Bee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+.dashboard{
+text-align:center;
+margin-top:100px;
+}
+
+.logout-btn{
+margin-top:30px;
+padding:12px 25px;
+background:black;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.logout-btn:hover{
+background:#00c896;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo-container">
+<img src="{{ url_for('static', filename='images/f-logo.png') }}" class="f-icon">
+<img src="{{ url_for('static', filename='images/mymylogo.png') }}" class="logo-text">
+</div>
+
+<div class="menu">
+<a href="/">Home</a>
+<a href="/loans">Loans</a>
+<a href="/repayment">Repayment</a>
+</div>
+</nav>
+
+<div class="dashboard">
+
+<h1>Welcome 🎉</h1>
+<p>Logged in as: {{ mobile }}</p>
+
+<a href="/logout">
+<button class="logout-btn">Logout</button>
+</a>
+
+</div>
+
+<footer>
+© 2026 Fund Bee | Loan Management System
+</footer>
+
+</body>
+</html>
